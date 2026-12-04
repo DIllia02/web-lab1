@@ -1,27 +1,51 @@
+/* ==========================================================
+   styles.css — Резюме, Лабораторна робота №3
+   Концепція: резюме з лівою колонкою (як у портфоліо
+   розробників), світла й темна теми, без тіней і світіння. Ієрархія — розміром
+   і відступами. Один акцентний колір, заголовки й пункти
+   меню — на однакових заокруглених плашках.
+
+   Зміст:
+   1. Змінні (палітра, шрифти, розміри, відступи)
+   2. Базові стилі
+   3. Розкладка Grid: ліва колонка + вміст
+   4. Шапка
+   5. Контакти й інформація про систему (підвал, під вмістом)
+   6. Навігація (липка, у лівій колонці)
+   7. Розділи: нумерація (counter), заголовки-плашки
+   8. Освіта й досвід
+   9. Навички
+   10. Посилання (атрибутні селектори)
+   11. Адаптивність (media query)
+   12. Друк
+   ========================================================== */
+
 
 /* ---------- 1. Змінні ---------- */
 :root {
+  /* СВІТЛА ТЕМА (за замовчуванням) */
   /* три рівні тла: основа, підняте, заглиблене */
-  --bg: #1c1c1f;
-  --raised: #26262a;
-  --inset: #161618;
-  --line: #323237;          /* контури секцій */
+  --bg: #f6f5f2;
+  --raised: #ebe9e4;
+  --inset: #ffffff;
+  --line: #dcd9d2;          /* контури секцій */
+  --line-hover: #c9c5bc;
 
   /* три рівні тексту: основний, другорядний, третинний */
-  --text: #f2f1ee;
-  --text-2: rgba(242, 241, 238, 0.62);
-  --text-3: rgba(242, 241, 238, 0.36);
+  --text: #1c1c1f;
+  --text-2: rgba(28, 28, 31, 0.68);
+  --text-3: rgba(28, 28, 31, 0.45);
 
   /* один акцентний колір */
-  --accent: #e9b35f;
-  --accent-bg: rgba(233, 179, 95, 0.12);
+  --accent: #0f766e;
+  --accent-bg: rgba(15, 118, 110, 0.12);
 
   /* два шрифти */
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
 
   /* чотири розміри шрифту */
-  --fs-xl: 2.5rem;    /* 40px — ім'я */
+  --fs-xl: 2rem;      /* 32px — ім'я */
   --fs-lg: 1.25rem;   /* 20px — заголовки, вступ */
   --fs-md: 1rem;      /* 16px — основний текст */
   --fs-sm: 0.8125rem; /* 13px — підписи, дати */
@@ -36,17 +60,22 @@
   --side-w: 320px;
 }
 
-.light {
-  --bg: #f4ecd8;
-  --raised: #eadfc4;
-  --inset: #fbf6ea;
-  --line: #d9cba8;
-  --text: #3b2f1e;
-  --text-2: rgba(59, 47, 30, 0.72);
-  --text-3: rgba(59, 47, 30, 0.5);
-  --accent: #a0522d;
-  --accent-bg: rgba(160, 82, 45, 0.12);
+
+/* ТЕМНА ТЕМА: ті самі змінні, інші значення.
+   Діє, коли на <body> є клас dark (його ставить script.js) */
+.dark {
+  --bg: #1c1c1f;
+  --raised: #26262a;
+  --inset: #161618;
+  --line: #323237;
+  --line-hover: #44444a;
+  --text: #f2f1ee;
+  --text-2: rgba(242, 241, 238, 0.62);
+  --text-3: rgba(242, 241, 238, 0.36);
+  --accent: #e9b35f;
+  --accent-bg: rgba(233, 179, 95, 0.12);
 }
+
 
 /* ---------- 2. Базові стилі ---------- */
 *,
@@ -84,11 +113,11 @@ h1, h2, h3 {
 .page {
   display: grid;
   grid-template-columns: var(--side-w) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;     /* останній рядок тягнеться — у ньому липке меню */
+  grid-template-rows: auto 1fr auto;     /* середній рядок тягнеться — у ньому липке меню */
   grid-template-areas:
-    "header   main"
-    "contacts main"
-    "nav      main";
+    "header main"
+    "nav    main"
+    "nav    contacts";
   column-gap: var(--s5);
   max-width: 1120px;
   margin: 0 auto;
@@ -114,7 +143,7 @@ nav    { grid-area: nav; }
 main   { grid-area: main; }
 
 main {
-  padding: 96px 0 var(--s5);
+  padding-top: 96px;
 }
 
 
@@ -154,6 +183,7 @@ header p {
   line-height: 1.4;
   color: var(--text-2);
 }
+
 
 /* Перемикач режиму */
 .switch {
@@ -199,8 +229,14 @@ header p {
   transition: transform 0.2s;
 }
 
-.switch-thumb::after {
-  content: "☀";
+/* іконки в кружечку: за замовчуванням сонце, місяць схований */
+.switch-thumb .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.switch-thumb .icon-moon {
+  display: none;
 }
 
 /* увімкнено: кружечок праворуч, місяць замість сонця */
@@ -208,16 +244,28 @@ header p {
   transform: translateX(20px);
 }
 
-.switch[aria-checked="true"] .switch-thumb::after {
-  content: "☾";
+.switch[aria-checked="true"] .icon-sun {
+  display: none;
 }
+
+.switch[aria-checked="true"] .icon-moon {
+  display: block;
+}
+
 
 /* ---------- 5. Контакти (підвал) ---------- */
+/* під основним вмістом: контакти й інформація про систему поруч */
 footer {
-  padding: var(--s4) var(--s4) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--s3);
+  padding: var(--s4) 0 var(--s5);
+  scroll-margin-top: var(--s5);
 }
 
-
+/* назву розділу «Контакти» в лівій колонці ховаємо візуально,
+   але залишаємо для читалок екрана */
 footer > h2 {
   position: absolute;
   width: 1px;
@@ -237,6 +285,9 @@ footer > h2 {
 }
 
 #contacts p {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
   margin: 0;
   font-family: var(--mono);
   font-size: var(--fs-sm);
@@ -253,9 +304,31 @@ footer > h2 {
   color: var(--text);
 }
 
+
+/* Іконки (SVG): колір береться з color, тому їх легко фарбувати */
+.icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+#contacts .icon {
+  color: var(--accent);
+}
+
+
 /* Блок із даними з localStorage */
 .system-info {
-  margin-top: var(--s3);
   padding: var(--s3);
   font-family: var(--mono);
   font-size: var(--fs-sm);
@@ -266,10 +339,10 @@ footer > h2 {
 .system-info h3 {
   margin-bottom: 12px;
   font-size: var(--fs-sm);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--text);
 }
 
 .system-info dl {
@@ -285,6 +358,7 @@ footer > h2 {
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
+
 
 /* ---------- 6. Навігація ---------- */
 nav {
@@ -362,7 +436,7 @@ section {
 }
 
 section:hover {
-  border-color: #44444a;
+  border-color: var(--line-hover);
 }
 
 section:last-child {
@@ -395,6 +469,13 @@ section > h2::before {
 .skills-columns {
   margin-top: 0;
   padding: var(--s2) var(--s3) 12px;
+}
+
+.highlight {
+  padding: 0 4px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-radius: 4px;
 }
 
 #about p {
@@ -440,6 +521,7 @@ article p {
   font-size: var(--fs-md);
 }
 
+
 /* Дані із сервера */
 .status {
   margin: 0;
@@ -457,6 +539,7 @@ article p {
 .capitalize::first-letter {
   text-transform: uppercase;
 }
+
 
 /* Модальне вікно */
 .modal {
@@ -544,6 +627,7 @@ article p {
   color: var(--bg);
   opacity: 0.9;
 }
+
 
 /* ---------- 9. Навички ---------- */
 .skills-columns {
@@ -633,16 +717,10 @@ a[href^="tel"] {
   white-space: nowrap;
 }
 
-/* у контактах — підказка про тип посилання */
-#contacts a[href^="mailto"]::before,
-#contacts a[href^="tel"]::before,
-#contacts a[href^="https"]::before {
-  color: var(--accent);
+/* у контактах замість стрілки ↗ — іконка */
+#contacts a::after {
+  content: none;
 }
-
-#contacts a[href^="mailto"]::before { content: "@ "; }
-#contacts a[href^="tel"]::before    { content: "☏ "; }
-#contacts a[href^="https"]::before  { content: "↳ "; }
 
 
 /* ---------- 11. Адаптивність ---------- */
@@ -686,7 +764,7 @@ a[href^="tel"] {
     z-index: 10;
     margin: var(--s2) -20px 0;
     padding: 0 20px;
-    background: rgba(28, 28, 31, 0.92);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(5px);
   }
 
@@ -725,6 +803,7 @@ a[href^="tel"] {
   }
 
   footer {
+    grid-template-columns: minmax(0, 1fr);
     padding: 0 0 var(--s5);
   }
 }
@@ -746,14 +825,17 @@ a[href^="tel"] {
 /* ---------- 12. Друк ---------- */
 /* На папері — світла версія, щоб не витрачати фарбу */
 @media print {
-  :root {
+  :root,
+  .dark {
     --bg: #fff;
     --raised: #f1f0ec;
+    --inset: #fff;
+    --line: #d9d6cf;
     --text: #151515;
     --text-2: #444;
     --text-3: #777;
-    --accent: #b47a1c;
-    --accent-bg: rgba(180, 122, 28, 0.12);
+    --accent: #0f766e;
+    --accent-bg: rgba(15, 118, 110, 0.12);
   }
 
   .page {
@@ -773,7 +855,8 @@ a[href^="tel"] {
     padding-top: 0;
   }
 
-  nav {
+  nav,
+  .switch {
     display: none;
   }
 
