@@ -1,24 +1,76 @@
 @import "tailwindcss";
 
-/* Власні токени дизайну (Tailwind v4): з'являються як класи bg-sage-100, text-ink тощо */
+/* Власні токени дизайну (Tailwind v4): з'являються як класи bg-raised, text-fg, border-line тощо */
 @theme {
-  --color-ink: #2b3440;
-  --color-muted: #667080;
-  --color-line: #dde3e8;
-  --color-page: #e9eef1;
+  /* три рівні тла: основа, підняте (плашки), заглиблене (бічна панель) */
+  --color-bg: #f6f5f2;
+  --color-raised: #ebe9e4;
+  --color-inset: #ffffff;
 
-  --color-sage-100: #eaf2ec;
-  --color-sage-300: #cfe0d2;
-  --color-sage-500: #9dbfa6;
+  /* контури секцій */
+  --color-line: #dcd9d2;
+  --color-line-hover: #c9c5bc;
 
-  --color-mist-100: #eaf0f8;
-  --color-mist-300: #c5d5e8;
-  --color-mist-500: #9db8d9;
-  --color-mist-700: #3d5a80;
+  /* три рівні тексту: основний, другорядний, третинний */
+  --color-fg: #1c1c1f;
+  --color-fg-2: rgb(28 28 31 / 0.68);
+  --color-fg-3: rgb(28 28 31 / 0.45);
 
-  --color-peach-100: #fbeee7;
-  --color-peach-300: #f4d6c6;
-  --color-peach-500: #eab9a0;
+  /* один акцентний колір */
+  --color-accent: #0f766e;
 
-  --font-serif: Georgia, "Times New Roman", serif;
+  /* два шрифти */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg-2);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
+
+/* Якщо в системі вимкнено анімації — вимикаємо плавну прокрутку */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.dark {
+  --color-bg: #1c1c1f;
+  --color-raised: #26262a;
+  --color-inset: #161618;
+  --color-line: #323237;
+  --color-line-hover: #44444a;
+  --color-fg: #f2f1ee;
+  --color-fg-2: rgb(242 241 238 / 0.62);
+  --color-fg-3: rgb(242 241 238 / 0.36);
+  --color-accent: #e9b35f;
+}
+
+/* Друк: ті самі класи, але світлі кольори — щоб не витрачати фарбу */
+@media print {
+  :root, .dark {
+    --color-bg: #ffffff;
+    --color-raised: #f1f0ec;
+    --color-inset: #ffffff;
+    --color-line: #d9d6cf;
+    --color-fg: #151515;
+    --color-fg-2: #444444;
+    --color-fg-3: #777777;
+    --color-accent: #9a6614;
+  }
 }

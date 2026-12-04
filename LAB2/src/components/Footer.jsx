@@ -1,38 +1,68 @@
+import { useState, useEffect } from 'react';
+import { LuMail, LuPhone } from 'react-icons/lu';
+import { FaGithub } from 'react-icons/fa';
+// Контакти: на широкому екрані — у бічній панелі під іменем, на телефоні — внизу сторінки
+const contacts = [
+  { icon: <LuMail />, label: 'Email', href: 'mailto:example@gmail.com', text: 'example@gmail.com' },
+  { icon: <LuPhone />, label: 'Телефон', href: 'tel:+380XX XXX XX XX', text: '+380XX XXX XX XX' },
+  { icon: <FaGithub />, label: 'GitHub', href: 'https://github.com/DIllia02', text: 'github.com/DIllia02' },
+];
+
 function Footer() {
-  const link = 'text-mist-700 underline underline-offset-4 hover:text-ink';
+  const [systemInfo, setSystemInfo] = useState(null);
+
+  useEffect(() => {
+    const info = {
+      "Браузер:": navigator.userAgent,
+      "Платформа:": navigator.platform,
+      "Розмір екрану:": `${window.screen.width}x${window.screen.height}`,
+      "Час:": new Date().toLocaleString('uk-UA'),
+    };
+
+    localStorage.setItem('systemInfo', JSON.stringify(info));
+
+    const stored = localStorage.getItem('systemInfo');
+
+      setSystemInfo(JSON.parse(stored));
+    
+  }, []);
+
   return (
     <footer
       id="contacts"
-      className="relative grid scroll-mt-16 gap-x-6 gap-y-3 overflow-hidden rounded-b-3xl bg-sage-100 px-5 py-6 md:grid-cols-[9.5rem_1fr] md:px-10 md:py-8"
+      className="scroll-mt-16 pb-16 lg:col-start-2 lg:row-start-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:pt-8"
     >
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-16 -right-10 size-44 rounded-full bg-peach-300"
-      />
-      <h2 className="flex items-center gap-2.5 self-start font-serif text-xl font-bold md:col-start-1 md:row-start-1">
-        <span aria-hidden="true" className="size-3 rounded-full bg-mist-500" />
-        Контакти
-      </h2>
-      <address className="relative z-10 flex flex-wrap gap-x-8 gap-y-1 not-italic md:col-start-2">
-        <p>
-          Email:{' '}
-          <a href="mailto:example@gmail.com" className={link}>
-            example@gmail.com
-          </a>
-        </p>
-        <p>
-          Телефон:{' '}
-          <a href="tel:+380XX XXX XX XX" className={link}>
-            +380XX XXX XX XX
-          </a>
-        </p>
-        <p>
-          GitHub:{' '}
-          <a href="https://github.com/DIllia02" className={link}>
-            github.com/DIllia02
-          </a>
-        </p>
+      {/* Заголовок прихований візуально, але його бачать читалки екрана */}
+      <h2 className="sr-only">Контакти</h2>
+      <address className="flex flex-col gap-2 rounded-lg bg-raised p-4 font-mono text-[0.8125rem] not-italic">
+        {contacts.map((c) => (
+          <p key={c.label} className="flex items-center gap-2 wrap-anywhere">
+            <span aria-hidden="true" className="shrink-0 text-base text-accent">
+              {c.icon}
+            </span>
+  
+            <span className="sr-only">{c.label}: </span>
+            <a href={c.href} className="text-fg-2 transition-colors hover:text-fg">
+              {c.text}
+            </a>
+          </p>
+        ))}
       </address>
+
+      {systemInfo && (
+        <div className="mt-4 lg:mt-0 rounded-lg bg-raised p-4 font-mono text-[0.8125rem]">
+          <h3 className="mb-3 tracking-[0.04em] text-fg uppercase">Інформація про систему</h3>
+          <dl className ="flex flex-col gap-2">
+            {Object.entries(systemInfo).map(([key, value]) => (
+              <div key={key} className="">
+                <dt className="text-fg-3">{key}</dt>
+                <dd className="text-fg-2">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
     </footer>
   );
 }

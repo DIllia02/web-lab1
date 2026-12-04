@@ -1,32 +1,43 @@
-function Header() {
+import { LuSun, LuMoon } from 'react-icons/lu';
+function Header({ theme, onToggleTheme }) {
   return (
-    <header className="relative flex items-center justify-between gap-6 overflow-hidden rounded-t-3xl bg-mist-100 px-5 py-7 md:px-10 md:py-10">
-      {/* Фігури (декор) */}
-      <span
-        aria-hidden="true"
-        className="absolute -right-14 -top-16 size-44 rounded-full bg-sage-300 md:-right-6 md:top-1/2 md:size-60 md:-translate-y-1/2"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-8 right-24 size-12 rotate-[18deg] rounded-2xl bg-peach-300 md:right-40 md:size-16"
-      />
-
-      {/* Текст */}
-      <div className="relative z-10">
-        <h1 className="mb-1 font-serif text-3xl font-bold leading-tight md:text-4xl">
-          Дімбровський Ілля Андрійович
-        </h1>
-        <p className="italic text-muted">Junior-спеціаліст з кібербезпеки (студент)</p>
-      </div>
-
+    <header className="mt-5 flex flex-col items-start gap-8 rounded-2xl border border-line bg-inset px-5 py-8 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-8 lg:pt-32 lg:pb-0 print:border-0 print:p-0">
       {/* Аватар з ініціалами */}
       <div
         aria-hidden="true"
-        className="relative z-10 hidden size-28 shrink-0 place-items-center rounded-full border-4 border-white bg-mist-300 font-serif text-3xl font-bold text-mist-700 md:grid"
+        className="grid size-18 shrink-0 place-items-center rounded-full bg-accent font-mono text-xl font-bold text-bg"
       >
         ДІ
-        <span className="absolute -left-1.5 bottom-2 size-6 rounded-full border-[3px] border-white bg-peach-500" />
       </div>
+
+      {/* Текст */}
+      <div>
+        <h1 className="text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] text-fg lg:text-[2rem]">
+          Дімбровський Ілля Андрійович
+        </h1>
+        <p className="mt-4 text-base leading-snug lg:text-xl">
+          Junior-спеціаліст з кібербезпеки (студент)
+        </p>
+      </div>
+      {/* Перемикач теми */}
+      <button
+        type="button"
+        role="switch"
+        aria-checked={theme === 'dark'}
+        aria-label="Перемикач теми"
+        onClick={onToggleTheme}
+        className="flex items-center gap-3 font-mono text-[0.8125rem] tracking-[0.04em] text-fg-2 uppercase transition-colors hover:text-fg print:hidden"
+      >
+        <span className="relative h-7 w-12 rounded-full border border-line bg-raised">
+          <span
+            className={`absolute top-0.5 left-0.5 grid size-5.5 place-items-center rounded-full bg-accent text-bg transition-transform ${
+              theme === 'dark' ? 'translate-x-5' : 'translate-x-0'
+            }`}
+          >
+            {theme === 'dark' ? <LuMoon /> : <LuSun />}
+          </span>
+        </span>
+      </button>
     </header>
   );
 }
