@@ -1,56 +1,27 @@
-/* ==========================================================
-   styles.css — Резюме, Лабораторна робота №3
-   Концепція: резюме з лівою колонкою (як у портфоліо
-   розробників), світла й темна теми, без тіней і світіння. Ієрархія — розміром
-   і відступами. Один акцентний колір, заголовки й пункти
-   меню — на однакових заокруглених плашках.
 
-   Зміст:
-   1. Змінні (палітра, шрифти, розміри, відступи)
-   2. Базові стилі
-   3. Розкладка Grid: ліва колонка + вміст
-   4. Шапка
-   5. Контакти й інформація про систему (підвал, під вмістом)
-   6. Навігація (липка, у лівій колонці)
-   7. Розділи: нумерація (counter), заголовки-плашки
-   8. Освіта й досвід
-   9. Навички
-   10. Посилання (атрибутні селектори)
-   11. Адаптивність (media query)
-   12. Друк
-   ========================================================== */
-
-
-/* ---------- 1. Змінні ---------- */
 :root {
-  /* СВІТЛА ТЕМА (за замовчуванням) */
-  /* три рівні тла: основа, підняте, заглиблене */
   --bg: #f6f5f2;
   --raised: #ebe9e4;
   --inset: #ffffff;
-  --line: #dcd9d2;          /* контури секцій */
+  --line: #dcd9d2;          
   --line-hover: #c9c5bc;
 
-  /* три рівні тексту: основний, другорядний, третинний */
   --text: #1c1c1f;
   --text-2: rgba(28, 28, 31, 0.68);
   --text-3: rgba(28, 28, 31, 0.45);
 
-  /* один акцентний колір */
-  --accent: #0f766e;
+  --accent: #0c1ea9;
   --accent-bg: rgba(15, 118, 110, 0.12);
 
-  /* два шрифти */
+
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
 
-  /* чотири розміри шрифту */
-  --fs-xl: 2rem;      /* 32px — ім'я */
-  --fs-lg: 1.25rem;   /* 20px — заголовки, вступ */
-  --fs-md: 1rem;      /* 16px — основний текст */
-  --fs-sm: 0.8125rem; /* 13px — підписи, дати */
+  --fs-xl: 2rem;     
+  --fs-lg: 1.25rem;   
+  --fs-md: 1rem;      
+  --fs-sm: 0.8125rem; 
 
-  /* відступи кратні 4 */
   --s1: 4px;
   --s2: 8px;
   --s3: 16px;
@@ -60,9 +31,6 @@
   --side-w: 320px;
 }
 
-
-/* ТЕМНА ТЕМА: ті самі змінні, інші значення.
-   Діє, коли на <body> є клас dark (його ставить script.js) */
 .dark {
   --bg: #1c1c1f;
   --raised: #26262a;
@@ -72,12 +40,10 @@
   --text: #f2f1ee;
   --text-2: rgba(242, 241, 238, 0.62);
   --text-3: rgba(242, 241, 238, 0.36);
-  --accent: #e9b35f;
+  --accent: #28b853;
   --accent-bg: rgba(233, 179, 95, 0.12);
 }
 
-
-/* ---------- 2. Базові стилі ---------- */
 *,
 *::before,
 *::after {
@@ -108,12 +74,10 @@ h1, h2, h3 {
   color: var(--bg);
 }
 
-
-/* ---------- 3. Розкладка ---------- */
 .page {
   display: grid;
   grid-template-columns: var(--side-w) minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;     /* середній рядок тягнеться — у ньому липке меню */
+  grid-template-rows: auto 1fr auto;   
   grid-template-areas:
     "header main"
     "nav    main"
@@ -127,13 +91,12 @@ h1, h2, h3 {
 header { grid-area: header; }
 footer { grid-area: contacts; }
 
-/* Бічна панель: окремий блок-«підкладка» під шапкою, контактами й меню.
-   Псевдоелемент сітки займає всю ліву колонку (рядки 1–3) */
+
 .page::before {
   content: "";
   grid-column: 1;
   grid-row: 1 / -1;
-  margin: 96px 0 var(--s5);             /* верх і низ — урівень із секціями */
+  margin: 96px 0 var(--s5);           
   background: var(--inset);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -147,16 +110,14 @@ main {
 }
 
 
-/* ---------- 4. Шапка ---------- */
 header {
   display: flex;
-  flex-direction: column-reverse;        /* аватар зверху, ім'я під ним */
+  flex-direction: column-reverse;        
   align-items: flex-start;
   gap: var(--s4);
-  padding: calc(96px + var(--s4)) var(--s4) 0;   /* всередині панелі */
+  padding: calc(96px + var(--s4)) var(--s4) 0;  
 }
 
-/* Аватар — коло з ініціалами */
 .avatar {
   display: grid;
   place-items: center;
@@ -184,8 +145,6 @@ header p {
   color: var(--text-2);
 }
 
-
-/* Перемикач режиму */
 .switch {
   display: flex;
   align-items: center;
@@ -229,7 +188,6 @@ header p {
   transition: transform 0.2s;
 }
 
-/* іконки в кружечку: за замовчуванням сонце, місяць схований */
 .switch-thumb .icon {
   width: 13px;
   height: 13px;
@@ -239,7 +197,6 @@ header p {
   display: none;
 }
 
-/* увімкнено: кружечок праворуч, місяць замість сонця */
 .switch[aria-checked="true"] .switch-thumb {
   transform: translateX(20px);
 }
@@ -253,8 +210,6 @@ header p {
 }
 
 
-/* ---------- 5. Контакти (підвал) ---------- */
-/* під основним вмістом: контакти й інформація про систему поруч */
 footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -264,8 +219,6 @@ footer {
   scroll-margin-top: var(--s5);
 }
 
-/* назву розділу «Контакти» в лівій колонці ховаємо візуально,
-   але залишаємо для читалок екрана */
 footer > h2 {
   position: absolute;
   width: 1px;
@@ -305,7 +258,7 @@ footer > h2 {
 }
 
 
-/* Іконки (SVG): колір береться з color, тому їх легко фарбувати */
+
 .icon {
   flex-shrink: 0;
   width: 16px;
@@ -327,7 +280,6 @@ footer > h2 {
 }
 
 
-/* Блок із даними з localStorage */
 .system-info {
   padding: var(--s3);
   font-family: var(--mono);
@@ -360,9 +312,8 @@ footer > h2 {
 }
 
 
-/* ---------- 6. Навігація ---------- */
 nav {
-  position: sticky;                      /* «прилипає» під час прокрутки */
+  position: sticky;                      
   top: var(--s5);
   align-self: start;
   padding: var(--s4);
@@ -377,7 +328,6 @@ nav ul {
   list-style: none;
 }
 
-/* Пункт меню — плашка на всю ширину колонки */
 nav a {
   display: flex;
   align-items: center;
@@ -394,7 +344,6 @@ nav a {
   transition: color 0.15s, background 0.15s;
 }
 
-/* лінія перед пунктом, що подовжується й фарбується при наведенні */
 nav a::before {
   content: "";
   width: 16px;
@@ -419,12 +368,10 @@ nav a:focus-visible {
 }
 
 
-/* ---------- 7. Розділи ---------- */
 main {
-  counter-reset: section;                /* лічильник для нумерації */
+  counter-reset: section;                
 }
 
-/* Секція — блок у тонкому заокругленому контурі */
 section {
   margin-bottom: var(--s4);
   padding: var(--s2);
@@ -443,7 +390,6 @@ section:last-child {
   margin-bottom: 0;
 }
 
-/* Заголовок — заокруглена плашка: номер + назва */
 section > h2 {
   display: flex;
   align-items: baseline;
@@ -453,7 +399,7 @@ section > h2 {
   font-size: var(--fs-lg);
   font-weight: 700;
   background: var(--raised);
-  border-radius: 8px;                    /* 16px контуру − 8px відступу */
+  border-radius: 8px;                    
 }
 
 section > h2::before {
@@ -464,7 +410,7 @@ section > h2::before {
   color: var(--accent);
 }
 
-/* вміст секції: текст вирівняний із назвою в плашці */
+
 #about p,
 .skills-columns {
   margin-top: 0;
@@ -486,10 +432,6 @@ section > h2::before {
   color: var(--text);
 }
 
-
-/* ---------- 8. Освіта й досвід ---------- */
-/* Без рамок і тіней: при наведенні під записом
-   з'являється ледь світліше тло */
 article {
   margin: 0;
   padding: 12px var(--s3);
@@ -522,7 +464,6 @@ article p {
 }
 
 
-/* Дані із сервера */
 .status {
   margin: 0;
   padding: 12px var(--s3);
@@ -541,7 +482,6 @@ article p {
 }
 
 
-/* Модальне вікно */
 .modal {
   width: min(28rem, calc(100% - 40px));
   padding: var(--s4);
@@ -552,7 +492,7 @@ article p {
 }
 
 .modal::backdrop {
-  background: rgba(0, 0, 0, 0.6);   /* затемнення під вікном */
+  background: rgba(0, 0, 0, 0.6);   
 }
 
 .modal h2 {
@@ -629,7 +569,6 @@ article p {
 }
 
 
-/* ---------- 9. Навички ---------- */
 .skills-columns {
   display: flex;
   flex-wrap: wrap;
@@ -650,7 +589,6 @@ article p {
   color: var(--text-3);
 }
 
-/* Список навичок → теги у Flexbox */
 .skills-columns ul {
   display: flex;
   flex-wrap: wrap;
@@ -677,7 +615,6 @@ article p {
   background: var(--raised);
 }
 
-/* Звичайні списки поза навичками */
 ul {
   margin: 0;
   padding-left: 20px;
@@ -688,7 +625,6 @@ li::marker {
 }
 
 
-/* ---------- 10. Посилання ---------- */
 a {
   color: var(--text);
   text-decoration: underline;
@@ -717,19 +653,17 @@ a[href^="tel"] {
   white-space: nowrap;
 }
 
-/* у контактах замість стрілки ↗ — іконка */
 #contacts a::after {
   content: none;
 }
 
 
-/* ---------- 11. Адаптивність ---------- */
 @media (max-width: 880px) {
   :root {
     --fs-xl: 2rem;
   }
 
-  /* одна колонка: шапка → меню → вміст → контакти */
+
   .page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
@@ -741,7 +675,7 @@ a[href^="tel"] {
     padding: 0 20px;
   }
 
-  /* на телефоні панелі немає — обводимо лише шапку */
+
   .page::before {
     display: none;
   }
@@ -758,7 +692,6 @@ a[href^="tel"] {
     font-size: var(--fs-md);
   }
 
-  /* меню — горизонтальна стрічка, що прокручується */
   nav {
     top: 0;
     z-index: 10;
@@ -795,7 +728,7 @@ a[href^="tel"] {
 
   section {
     margin-bottom: var(--s3);
-    scroll-margin-top: 60px;             /* щоб липке меню не закривало заголовок */
+    scroll-margin-top: 60px;             
   }
 
   #about p {
@@ -808,7 +741,7 @@ a[href^="tel"] {
   }
 }
 
-/* Якщо в системі вимкнено анімації — вимикаємо й тут */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -822,8 +755,6 @@ a[href^="tel"] {
 }
 
 
-/* ---------- 12. Друк ---------- */
-/* На папері — світла версія, щоб не витрачати фарбу */
 @media print {
   :root,
   .dark {
